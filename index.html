@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Ayomi &amp; Dennis — A Private Love Story | Birthday &amp; Anniversary</title>
+  <meta name="description" content="A private romantic digital love story created for my fiancée, celebrating her birthday and our relationship anniversary.">
+
+  <!-- Google Fonts: Playfair Display, Cormorant Garamond, Montserrat, Dancing Script -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Dancing+Script:wght@500;600;700&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var unlockAt = new Date(2026, 11, 22, 0, 0, 0, 0);
+      if (new Date() < unlockAt) {
+        document.documentElement.classList.add("is-locked-countdown");
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Ambient Floating Petals & Hearts Particle Canvas -->
+  <canvas id="ambient-particles" aria-hidden="true"></canvas>
+
+  <!-- ========================================== -->
+  <!-- RESTRICTED ACCESS COUNTDOWN GATE           -->
+  <!-- Unlocks: 22nd December, 2026 at 12:00 AM   -->
+  <!-- ========================================== -->
+  <section class="countdown-gate" id="countdown-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="countdown-gate-glow" aria-hidden="true"></div>
+    <div class="countdown-gate-card">
+      <div class="gate-crest" aria-hidden="true">
+        <span class="gate-lock-badge">🔒</span>
+      </div>
+
+      <div class="gate-monogram">
+        <span>Ayomi</span>
+        <span class="gate-cross">×</span>
+        <span>Dennis</span>
+      </div>
+
+      <span class="gate-tag">A Private Love Story Awaits</span>
+
+      <h1 class="gate-title" id="gate-title">Almost Time, My Love</h1>
+      <p class="gate-subtitle">
+        Something special made just for you will unlock when the clock strikes midnight on your day.
+      </p>
+
+      <div class="gate-clock" id="gate-clock" aria-live="off">
+        <div class="gate-unit">
+          <span class="gate-val" id="gate-days">00</span>
+          <span class="gate-lbl">Days</span>
+        </div>
+        <span class="gate-sep" aria-hidden="true">:</span>
+        <div class="gate-unit">
+          <span class="gate-val" id="gate-hours">00</span>
+          <span class="gate-lbl">Hours</span>
+        </div>
+        <span class="gate-sep" aria-hidden="true">:</span>
+        <div class="gate-unit">
+          <span class="gate-val" id="gate-minutes">00</span>
+          <span class="gate-lbl">Minutes</span>
+        </div>
+        <span class="gate-sep" aria-hidden="true">:</span>
+        <div class="gate-unit">
+          <span class="gate-val" id="gate-seconds">00</span>
+          <span class="gate-lbl">Seconds</span>
+        </div>
+      </div>
+
+      <div class="gate-unlock-pill">
+        <span aria-hidden="true">🗓️</span>
+        <span>Unlocks December 22, 2026 • 12:00 AM</span>
+      </div>
+
+      <p class="gate-footer-note">"Good things take time... and you are worth every second." ❤️</p>
+    </div>
+  </section>
+
+  <!-- Background / Playlist Audio Element -->
+  <audio id="bg-audio" preload="metadata">
+    <source src="audio/our-song.mp3" type="audio/mpeg">
+    <source src="audio/our-song.wav" type="audio/wav">
+  </audio>
+
+  <!-- ========================================== -->
+  <!-- FIXED TRANSPARENT NAVIGATION BAR           -->
+  <!-- ========================================== -->
+  <header class="site-header" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-brand" aria-label="Return to the beginning of our story">
+        <span class="brand-monogram">Ayomi &amp; Dennis</span>
+        <span class="brand-heart">❤️</span>
+      </a>
+
+      <!-- Desktop Navigation Menu -->
+      <nav class="nav-links" id="desktop-nav" aria-label="Main Navigation">
+        <a href="#hero" class="nav-item active">Home</a>
+        <a href="#story" class="nav-item">Our Story</a>
+        <a href="#timeline" class="nav-item">Timeline</a>
+        <a href="#memories" class="nav-item">Memories</a>
+        <a href="#love" class="nav-item">Love</a>
+        <a href="#soundtrack" class="nav-item">Soundtrack</a>
+        <a href="#birthday" class="nav-item birthday-nav-tag">Birthday 🎂</a>
+        <a href="#letter" class="nav-item">Letter</a>
+        <a href="#future" class="nav-item">Future</a>
+      </nav>
+
+      <!-- Nav Actions (Music note toggle + Hamburger Button) -->
+      <div class="nav-actions">
+        <button id="toggle-ambient-btn" class="nav-icon-btn" title="Toggle romantic melody" aria-label="Toggle romantic audio">
+          <svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+            <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+          </svg>
+          <span class="music-note-bubble" aria-hidden="true">♪</span>
+        </button>
+
+        <button id="nav-toggle" class="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer" id="mobile-nav" aria-hidden="true">
+      <nav class="mobile-nav-list" aria-label="Mobile Navigation">
+        <a href="#hero" class="mobile-nav-item">Home</a>
+        <a href="#story" class="mobile-nav-item">Our Story</a>
+        <a href="#timeline" class="mobile-nav-item">Our Timeline</a>
+        <a href="#memories" class="mobile-nav-item">Our Memories</a>
+        <a href="#love" class="mobile-nav-item">Things I Love</a>
+        <a href="#soundtrack" class="mobile-nav-item">Our Soundtrack</a>
+        <a href="#birthday" class="mobile-nav-item">Her Birthday 🎂</a>
+        <a href="#letter" class="mobile-nav-item">Letter For You 💌</a>
+        <a href="#choose-you" class="mobile-nav-item">Why I Choose You</a>
+        <a href="#future" class="mobile-nav-item">Our Future</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========================================== -->
+    <!-- SECTION 1: HERO / OPENING SCREEN           -->
+    <!-- ========================================== -->
+    <section class="hero-section" id="hero">
+      <div class="hero-backdrop-glow"></div>
+
+      <div class="hero-content">
+        <div class="hero-badge animate-fade-down">
+          <span class="badge-icon">❤️</span>
+          <span class="badge-text">For the Woman I Love</span>
+        </div>
+
+        <div class="hero-couple-monogram animate-fade-down">
+          <span class="name-her">Ayomi</span>
+          <span class="monogram-cross">×</span>
+          <span class="name-you">Dennis</span>
+        </div>
+
+        <div class="hero-dual-title animate-fade-up">
+          <h1 class="hero-title-main">Happy Birthday, My Love</h1>
+          <div class="hero-title-ampersand">&amp;</div>
+          <h2 class="hero-title-sub">Happy Anniversary to Us</h2>
+        </div>
+
+        <p class="hero-subtitle animate-fade-up">
+          One day. Two celebrations. One love story.
+        </p>
+
+        <div class="hero-cta-wrapper animate-fade-up">
+          <a href="#story" class="btn btn-luxury-peach" id="enter-story-btn">
+            <span>ENTER OUR STORY</span>
+            <span class="btn-heart">❤️</span>
+          </a>
+        </div>
+
+        <div class="hero-footer-note animate-fade-up">
+          <p>Made with love, just for you.</p>
+        </div>
+      </div>
+
+      <a href="#story" class="scroll-indicator" aria-label="Scroll down to Our Story">
+        <span class="mouse-icon">
+          <span class="mouse-wheel"></span>
+        </span>
+        <span class="scroll-arrow">↓</span>
+      </a>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 2: OUR STORY                       -->
+    <!-- ========================================== -->
+    <section class="section section-story" id="story">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Chapter One</span>
+          <h2 class="section-title">Our Story</h2>
+          <p class="section-subtitle">Every love story has a beginning. This is ours.</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="story-grid">
+          <!-- Left: Large Romantic Photo Frame Placeholder -->
+          <div class="story-image-column reveal-on-scroll">
+            <div class="luxury-photo-frame">
+              <div class="frame-inner">
+                <img 
+                  src="media/storyyy.png" 
+                  alt="[PHOTO] The beginning of our love story"
+                  class="story-img"
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?w=800&q=80';"
+                >
+                <div class="frame-glass-overlay">
+                  <span class="frame-tag">Where forever started ✨</span>
+                </div>
+              </div>
+              <div class="frame-corner corner-tl"></div>
+              <div class="frame-corner corner-tr"></div>
+              <div class="frame-corner corner-bl"></div>
+              <div class="frame-corner corner-br"></div>
+            </div>
+          </div>
+
+          <!-- Right: Heartfelt Narrative -->
+          <div class="story-text-column reveal-on-scroll">
+            <div class="story-narrative-card">
+              <div class="decorative-quote-mark">“</div>
+              <p class="story-paragraph highlight-lead">
+                Somewhere between two ordinary people meeting and two hearts becoming one, something beautiful happened.
+              </p>
+              <p class="story-paragraph">
+                You came into my life and slowly became one of the most important parts of it. Before you, the world moved in its ordinary rhythm, but with you, every single day became luminous and meaningful.
+              </p>
+              <p class="story-paragraph">
+                Looking back, I realize that our story isn't just about the big moments. It's about the little conversations, the laughter, the misunderstandings we overcame, the memories we created, and all the moments that brought us closer.
+              </p>
+
+              <!-- Milestone Metric Counters -->
+              <div class="story-metrics-grid">
+                <div class="metric-card">
+                  <span class="metric-number" id="days-counter">···</span>
+                  <span class="metric-label">Days of Loving You</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-number">∞</span>
+                  <span class="metric-label">Precious Memories</span>
+                </div>
+                <div class="metric-card">
+                  <span class="metric-number">1</span>
+                  <span class="metric-label">Unbreakable Promise</span>
+                </div>
+              </div>
+
+              <div class="story-action-row">
+                <a href="#timeline" class="btn btn-outline-peach">
+                  <span>Read Our Journey ↓</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 3: OUR TIMELINE                    -->
+    <!-- ========================================== -->
+    <section class="section section-timeline" id="timeline">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Milestones</span>
+          <h2 class="section-title">The Story So Far...</h2>
+          <p class="section-subtitle">Every single step brought me closer to the woman I will love forever.</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="timeline-container">
+          <div class="timeline-central-spine" aria-hidden="true"></div>
+
+          <!-- Card 1: The Day We Met -->
+          <article class="timeline-item timeline-left reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">13th October, 2024</span>
+              <div class="timeline-img-box portrait">
+                <img 
+                  src="media/the day we met.jpeg" 
+                  alt="[PHOTO] The day we first met" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">The Day We Met</h3>
+              <p class="timeline-desc">
+                I walked into chapel, heard a beautiful voice from the altar, looked up and saw the most beautiful woman on the planet. My heart paused for few seconds and all I wanted from that day was to spend the rest of my life with you.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 2: Our First Conversation -->
+          <article class="timeline-item timeline-right reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">8th December, 2024</span>
+              <div class="timeline-img-box portrait">
+                <img 
+                  src="media/jump.jpeg" 
+                  alt="[PHOTO] Our first meaningful conversation" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">Our First Conversation</h3>
+              <p class="timeline-desc">
+                The universe aligned quietly. Neither of us could have predicted that a simple "please give me malt" would turn into the deepest love story of my entire life
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 3: The First Time We Went Out -->
+          <article class="timeline-item timeline-left reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">5th April, 2025</span>
+              <div class="timeline-img-box portrait">
+                <img 
+                  src="media/red.jpeg" 
+                  alt="[PHOTO] The first time we went out" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">The Moment I Started Falling For You</h3>
+              <p class="timeline-desc">
+                Last born whom I cherished so much fell sick and was literally dying, you came in, took her from hospital to hospital that night, looking after her and making sure she was okay. I immediately began to picture you as a mother and a wife. I knew then that I was falling for you
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 4: The Moment I Started Falling For You -->
+          <article class="timeline-item timeline-right reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">26th April, 2026</span>
+              <div class="timeline-img-box portrait">
+                <img 
+                  src="media/outing.jpeg" 
+                  alt="[PHOTO] Falling in love with you" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1509927083803-4bd519298ac4?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">The First Time We Went Out</h3>
+              <p class="timeline-desc">
+                A simple cinema date, was trying to act calm, but inside, I was a bundle of nerves. Every laugh, every glance, every word we exchanged made my heart race. That day, I realized that being with you felt like home. Your radiant smile was already rewriting the story of my heart, and I knew that this was the beginning of something extraordinary 
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 5: Our Favorite Memory -->
+          <article class="timeline-item timeline-left reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">1st May, 2026</span>
+              <div class="timeline-img-box portrait">
+                <img 
+                  src="media/our story.jpeg" 
+                  alt="[PHOTO] Our favorite shared memory" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">That One Moment</h3>
+              <p class="timeline-desc">
+                The picture that made us the talk of wellspring 😂
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 6: Our First Anniversary -->
+          <article class="timeline-item timeline-right reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">22nd December, 2026</span>
+              <div class="timeline-img-box">
+                <img 
+                  src="media/coming_soon.jpeg" 
+                  alt="[PHOTO] Celebrating our first anniversary" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1519741497674-611481863552?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">Our First Anniversary</h3>
+              <p class="timeline-desc">
+                Celebrating 365 days of us, and knowing with complete certainty that one year was only the opening prologue to an eternity of loving you.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 7: The Challenges We Overcame -->
+          <article class="timeline-item timeline-left reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card">
+              <span class="timeline-date">one year of choosing ourselves</span>
+              <div class="timeline-img-box portrait">
+                <img 
+                  src="media/Joyful Indoor Selfie Duo.png" 
+                  alt="[PHOTO] Standing strong together" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1469334031218-e382a71b716b?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">The Challenges We Overcame</h3>
+              <p class="timeline-desc">
+                We proved that true love isn't just about calm seas, but standing shoulder-to-shoulder through every wind. Each challenge only deepened our devotion.
+              </p>
+            </div>
+          </article>
+
+          <!-- Card 8: Where We Are Today -->
+          <article class="timeline-item timeline-right reveal-on-scroll">
+            <div class="timeline-node">
+              <span class="node-heart">❤️</span>
+            </div>
+            <div class="timeline-card timeline-card-highlight">
+              <span class="timeline-date">TODAY &amp; FOREVER</span>
+              <div class="timeline-img-box">
+                <img 
+                  src="images/timeline8.jpg" 
+                  alt="[PHOTO] Where we stand today as fiancé and fiancée" 
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1605100804763-247f67b3557e?w=600&q=80';"
+                >
+              </div>
+              <h3 class="timeline-title">Where We Are Today</h3>
+              <p class="timeline-desc">
+                Standing as your "unofficial husband", holding your hand, and celebrating your birthday and our love on the very same day. Still falling, and forever yours.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 4: OUR MEMORIES (GALLERY & LIGHTBOX) -->
+    <!-- ========================================== -->
+    <section class="section section-memories" id="memories">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Gallery</span>
+          <h2 class="section-title">The Love of my Lens 😍❤️</h2>
+          <p class="section-subtitle">L'art de Elle</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="gallery-grid">
+          <!-- Photo 1 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="0" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/blackie.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Photo 2 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="1" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/green.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1522673607200-164d1b6ce486?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Photo 3 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="2" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/backview.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Photo 4 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="3" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/bbb.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1529636798458-92182e662485?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Photo 5 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="4" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/blue.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1494774157365-9e04c6720e47?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Photo 6 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="5" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/iyawo.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Photo 7 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="6" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/red gown.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1520854221256-17451cc331bf?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+
+          <!-- Photo 8 -->
+          <figure class="gallery-item reveal-on-scroll" data-index="7" data-caption="">
+            <div class="gallery-img-wrapper">
+              <img 
+                src="media/grad.jpeg" 
+                alt="[PHOTO] Our memory" 
+                loading="lazy"
+                onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80';"
+              >
+              <div class="gallery-overlay">
+                <span class="gallery-zoom-icon">🔍</span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div class="lightbox-modal" id="gallery-lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <div class="lightbox-content">
+        <button class="lightbox-btn-close" id="lightbox-close" aria-label="Close photo preview">✕</button>
+        <button class="lightbox-nav-btn prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+        <button class="lightbox-nav-btn next" id="lightbox-next" aria-label="Next photo">›</button>
+
+        <div class="lightbox-image-container">
+          <img id="lightbox-img" src="" alt="Fullscreen romantic memory photo">
+        </div>
+
+        <div class="lightbox-footer">
+          <p id="lightbox-caption" class="lightbox-caption-text"></p>
+          <span id="lightbox-counter" class="lightbox-counter-text">1 / 8</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SECTION 5: THINGS I LOVE ABOUT YOU         -->
+    <!-- ========================================== -->
+    <section class="section section-love" id="love">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">From My Soul</span>
+          <h2 class="section-title">Things I Love About You</h2>
+          <p class="section-subtitle">Where do I even begin?</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="love-cards-grid">
+          <!-- Card 1: Your Smile -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">✨</div>
+            <h3 class="love-card-title">Your Smile</h3>
+            <p class="love-card-desc">Your smile has a way of making even ordinary moments feel special and instantly luminous.</p>
+          </div>
+
+          <!-- Card 2: Your Heart -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">🕊️</div>
+            <h3 class="love-card-title">Your Heart</h3>
+            <p class="love-card-desc">I love how deeply you care about the people you love. Your empathy is the purest thing I have ever known.</p>
+          </div>
+
+          <!-- Card 3: Your Strength -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">🌸</div>
+            <h3 class="love-card-title">Your Strength</h3>
+            <p class="love-card-desc">I admire the woman you are and the woman you're becoming. You navigate life with breathtaking grace.</p>
+          </div>
+
+          <!-- Card 4: Your Personality -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">💎</div>
+            <h3 class="love-card-title">Your Personality</h3>
+            <p class="love-card-desc">There's something about you that I could never replace. Your humor, charm, and authenticity are one-of-a-kind.</p>
+          </div>
+
+          <!-- Card 5: The Way You Love -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">💖</div>
+            <h3 class="love-card-title">The Way You Love</h3>
+            <p class="love-card-desc">You have a way of making me feel loved that means more than I can explain. It feels like safety, home, and joy.</p>
+          </div>
+
+          <!-- Card 6: Your Laughter -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">🎶</div>
+            <h3 class="love-card-title">Your Laughter</h3>
+            <p class="love-card-desc">The most genuine, heartwarming sound in my universe. Just hearing you laugh makes any hard day melt away.</p>
+          </div>
+
+          <!-- Card 7: Your Kindness -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">🌿</div>
+            <h3 class="love-card-title">Your Kindness</h3>
+            <p class="love-card-desc">You treat the world with gentle compassion, bringing warmth to every room you enter without even trying.</p>
+          </div>
+
+          <!-- Card 8: Your Ambition & Dreams -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">⭐</div>
+            <h3 class="love-card-title">Your Ambition &amp; Dreams</h3>
+            <p class="love-card-desc">Watching your eyes light up when you speak about your ambitions inspires me to be the best partner for you.</p>
+          </div>
+
+          <!-- Card 9: Our Quiet Moments -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">☕</div>
+            <h3 class="love-card-title">Our Quiet Moments</h3>
+            <p class="love-card-desc">How peaceful it is just doing nothing next to you—holding your hand and knowing everything is right where it belongs.</p>
+          </div>
+
+          <!-- Card 10: How You Support Us -->
+          <div class="love-card reveal-on-scroll">
+            <div class="love-icon-bubble">💍</div>
+            <h3 class="love-card-title">How You Support Us</h3>
+            <p class="love-card-desc">The way you support my dreams, listen to my thoughts, and make our partnership feel completely unbreakable.</p>
+          </div>
+
+          <!-- Final Grand Card -->
+          <div class="love-card love-card-final reveal-on-scroll">
+            <div class="love-final-inner">
+              <span class="love-final-sparkle">✨ ❤️ ✨</span>
+              <h3 class="love-final-title">And honestly...</h3>
+              <p class="love-final-highlight">"I could keep going forever." ❤️</p>
+              <p class="love-final-sub">No list could ever hold everything that makes you extraordinary.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 6: OUR SOUNDTRACK                  -->
+    <!-- ========================================== -->
+    <section class="section section-soundtrack" id="soundtrack">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Melodies of Love</span>
+          <h2 class="section-title">Soundtracks for Us 🎶</h2>
+          <p class="section-subtitle">Some songs sound different when they remind you of someone you love.</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="player-wrapper reveal-on-scroll">
+          <!-- Playlist Items -->
+          <div class="playlist-container">
+            <h4 class="playlist-header">Our Story Playlist</h4>
+            <div class="playlist-list" id="playlist-list">
+              <!-- Item 1 -->
+              <div class="playlist-item playlist-spotify-item active" data-index="0">
+                <div class="playlist-meta-row">
+                  <span class="playlist-track-num">01</span>
+                  <div class="playlist-meta">
+                    <span class="playlist-song-name">Your favorite song</span>
+                    <span class="playlist-artist-name">iseoluwa</span>
+                  </div>
+                  <span class="playlist-status-icon">▶</span>
+                </div>
+                <div class="spotify-embed-box">
+                  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/36GYWNzc0MwGSSmXZLP6bX?utm_source=generator&si=44e5388f1d704906" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+              </div>
+
+              <!-- Item 2 -->
+              <div class="playlist-item playlist-spotify-item" data-index="1">
+                <div class="playlist-meta-row">
+                  <span class="playlist-track-num">02</span>
+                  <div class="playlist-meta">
+                    <span class="playlist-song-name">The Song That Reminds Me Of You</span>
+                    <span class="playlist-artist-name">The Best Part</span>
+                  </div>
+                  <span class="playlist-status-icon">▶</span>
+                </div>
+                <div class="spotify-embed-box">
+                  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0cJhCJFhiK6u4wxYOBJ0gs?utm_source=generator&si=ac4dbfbe52304c65" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+              </div>
+
+              <!-- Item 3 -->
+              <div class="playlist-item playlist-spotify-item" data-index="2">
+                <div class="playlist-meta-row">
+                  <span class="playlist-track-num">03</span>
+                  <div class="playlist-meta">
+                    <span class="playlist-song-name">A Song For Our Future</span>
+                    <span class="playlist-artist-name">In the Name of Love</span>
+                  </div>
+                  <span class="playlist-status-icon">▶</span>
+                </div>
+                <div class="spotify-embed-box">
+                  <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/23L5CiUhw2jV1OIMwthR3S?utm_source=generator&si=df7d146dfe164ebd" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 7: HER BIRTHDAY SECTION            -->
+    <!-- ========================================== -->
+    <section class="section section-birthday" id="birthday">
+      <div class="birthday-ambient-sparkles" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag birthday-tag">The Queen of My Heart</span>
+          <h2 class="section-title">Today Is All About You</h2>
+          <p class="section-subtitle">A special day where the world was blessed with your existence.</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">🎂</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <!-- Birthday Card Spotlight -->
+        <div class="birthday-card-container reveal-on-scroll">
+          <div class="luxury-birthday-card">
+            <div class="bday-ribbon-badge">Special Edition</div>
+
+            <h3 class="birthday-main-heading">Happy Birthday, My Love 🎂</h3>
+
+            <div class="birthday-message-box">
+              <p class="bday-lead">Today I get to celebrate one of the most beautiful people in my life.</p>
+              <p class="bday-body">
+                I hope this new chapter brings you happiness, peace, success, laughter, unforgettable memories, and everything your heart has been praying for.
+              </p>
+              <p class="bday-body">
+                You deserve to be celebrated today and every day.
+              </p>
+            </div>
+
+            <!-- Countdown Timer Component -->
+            <div class="birthday-countdown-wrapper">
+              <div class="countdown-title-row">
+                <span class="countdown-label" id="countdown-status-text">Countdown to Ayomi's Birthday:</span>
+              </div>
+              <div class="countdown-clock" id="birthday-countdown">
+                <div class="countdown-unit">
+                  <span class="unit-val" id="cd-days">00</span>
+                  <span class="unit-label">Days</span>
+                </div>
+                <div class="countdown-colon">:</div>
+                <div class="countdown-unit">
+                  <span class="unit-val" id="cd-hours">00</span>
+                  <span class="unit-label">Hours</span>
+                </div>
+                <div class="countdown-colon">:</div>
+                <div class="countdown-unit">
+                  <span class="unit-val" id="cd-minutes">00</span>
+                  <span class="unit-label">Minutes</span>
+                </div>
+                <div class="countdown-colon">:</div>
+                <div class="countdown-unit">
+                  <span class="unit-val" id="cd-seconds">00</span>
+                  <span class="unit-label">Seconds</span>
+                </div>
+              </div>
+              <div class="countdown-celebration-message hidden" id="countdown-celebration-msg">
+                🎉 Today is your day! 🎂❤️ Celebrating YOU today and forever!
+              </div>
+            </div>
+
+            <!-- Interactive CSS Birthday Cake -->
+            <div class="interactive-cake-section">
+              <h4 class="cake-instruction-heading">Make a Wish &amp; Blow Out Your Candles</h4>
+              <p class="cake-subtext">Click the candles or the button below to blow them out!</p>
+
+              <div class="cake-stage" id="cake-interactive" role="button" tabindex="0" aria-label="Click to blow out birthday candles">
+                <!-- Candles on Top -->
+                <div class="cake-candles-row" id="candles-row">
+                  <!-- Candle 1 -->
+                  <div class="cake-candle">
+                    <div class="candle-flame"></div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body candle-striped"></div>
+                  </div>
+                  <!-- Candle 2 (Center) -->
+                  <div class="cake-candle candle-center">
+                    <div class="candle-flame"></div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body candle-gold"></div>
+                  </div>
+                  <!-- Candle 3 -->
+                  <div class="cake-candle">
+                    <div class="candle-flame"></div>
+                    <div class="candle-wick"></div>
+                    <div class="candle-body candle-striped"></div>
+                  </div>
+                </div>
+
+                <!-- Cake Structure -->
+                <div class="cake-layer cake-top-tier">
+                  <div class="frosting-drips">
+                    <span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span><span class="drip"></span>
+                  </div>
+                  <div class="sugar-pearls">
+                    <i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+
+                <div class="cake-layer cake-middle-tier">
+                  <div class="layer-ribbon"></div>
+                  <div class="sugar-pearls">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+
+                <div class="cake-layer cake-bottom-tier">
+                  <div class="frosting-rosettes">
+                    <span>✿</span><span>✿</span><span>✿</span><span>✿</span><span>✿</span><span>✿</span>
+                  </div>
+                </div>
+
+                <!-- Cake Plate / Stand -->
+                <div class="cake-plate"></div>
+              </div>
+
+              <!-- Blow Out Action Button -->
+              <div class="cake-actions-row">
+                <button class="btn btn-birthday-gold" id="blow-candles-btn">
+                  <span>Blow Out Candles 💨</span>
+                </button>
+                <button class="btn btn-outline-peach hidden" id="relight-candles-btn">
+                  <span>Relight Candles 🕯️</span>
+                </button>
+              </div>
+
+              <!-- Wish Reveal Message -->
+              <div class="wish-reveal-box hidden" id="wish-reveal-box" aria-live="polite">
+                <div class="wish-heart-pulse">❤️</div>
+                <h4 class="wish-title">Make a wish, my love. ❤️</h4>
+                <p class="wish-desc">May every unspoken prayer in your heart bloom into pure reality this year.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 8: LETTER FROM ME TO YOU           -->
+    <!-- ========================================== -->
+    <section class="section section-letter" id="letter">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">A Sealed Vow</span>
+          <h2 class="section-title">A Letter I Wrote For You</h2>
+          <p class="section-subtitle">Some words are too precious not to be kept forever.</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">💌</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="envelope-presentation-area reveal-on-scroll">
+          <!-- 3D Interactive Envelope -->
+          <div class="envelope-wrapper" id="envelope-wrapper">
+            <div class="envelope-prompt-text" id="envelope-prompt">
+              <span class="prompt-icon">💌</span>
+              <span>You have a letter...</span>
+            </div>
+
+            <div class="envelope-3d" id="envelope-3d">
+              <div class="envelope-back"></div>
+
+              <!-- Letter preview nested inside -->
+              <div class="envelope-letter-paper" id="envelope-inner-paper">
+                <div class="inner-paper-lines"></div>
+              </div>
+
+              <div class="envelope-front-flaps">
+                <div class="envelope-left"></div>
+                <div class="envelope-right"></div>
+                <div class="envelope-bottom"></div>
+                <div class="envelope-top-flap" id="envelope-flap"></div>
+              </div>
+
+              <!-- Wax Seal Button -->
+              <button class="wax-seal" id="wax-seal-btn" aria-label="Open Love Letter">
+                <span class="seal-heart">❦</span>
+                <span class="seal-ring"></span>
+              </button>
+            </div>
+
+            <div class="envelope-btn-row">
+              <button class="btn btn-luxury-peach" id="open-letter-btn">
+                <span>OPEN LETTER 💌</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Unfolded Handwritten Stationery Love Letter -->
+          <div class="stationery-letter-sheet hidden" id="full-love-letter">
+            <div class="stationery-close-row">
+              <button class="btn-fold-back" id="close-letter-btn" aria-label="Fold letter back into envelope">
+                Fold Letter Back ✕
+              </button>
+            </div>
+
+            <div class="letter-parchment">
+              <div class="letter-header-embellishment">
+                <span class="letter-crest">✦ &amp; ✦</span>
+                <span class="letter-date">22nd December, 2026</span>
+              </div>
+
+              <div class="letter-content-body">
+                <p class="letter-salutation">Ayomi,</p>
+
+                <p class="letter-body-p">
+                  If I could put everything I feel for you into words, I still don't think the words would be enough.
+                </p>
+
+                <p class="letter-body-p">
+                  You have become such an important part of my life, and when I look at everything we've shared, I realize how many beautiful memories we've already created.
+                </p>
+
+                <p class="letter-body-p">
+                  We've laughed. We've grown. We've had difficult moments. We've learned each other. And through everything, I'm grateful that our story is still being written.
+                </p>
+
+                <p class="letter-body-p">
+                  On your birthday, I want you to know that I see you, I appreciate you, and I love the person you are.
+                </p>
+
+                <p class="letter-body-p">
+                  And on our anniversary, I want you to know something even more important:
+                </p>
+
+                <div class="letter-emphasis-group">
+                  <p class="letter-choose-line">I would choose you again.</p>
+                  <p class="letter-choose-line">And again.</p>
+                  <p class="letter-choose-line">And again.</p>
+                </div>
+
+                <p class="letter-body-p">
+                  Happy Birthday, my love.<br>
+                  Happy Anniversary to us.<br>
+                  Here's to every chapter that comes next.
+                </p>
+
+                <div class="letter-signature-area">
+                  <p class="letter-valediction">Love,</p>
+                  <p class="letter-signature">Dennis ❤️</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 9: WHY I CHOOSE YOU                -->
+    <!-- ========================================== -->
+    <section class="section section-choose" id="choose-you">
+      <div class="choose-ambient-glow" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag choose-tag">An Eternal Vow</span>
+          <h2 class="section-title choose-main-title">I Choose You.</h2>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="choose-statements-stream">
+          <div class="choose-statement-item reveal-on-scroll" data-delay="100">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose you in the easy moments."</p>
+          </div>
+
+          <div class="choose-statement-item reveal-on-scroll" data-delay="200">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose you in the difficult moments."</p>
+          </div>
+
+          <div class="choose-statement-item reveal-on-scroll" data-delay="300">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose you when everything feels perfect."</p>
+          </div>
+
+          <div class="choose-statement-item reveal-on-scroll" data-delay="400">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose you when life gets complicated."</p>
+          </div>
+
+          <div class="choose-statement-item reveal-on-scroll" data-delay="500">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose your laughter."</p>
+          </div>
+
+          <div class="choose-statement-item reveal-on-scroll" data-delay="600">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose your heart."</p>
+          </div>
+
+          <div class="choose-statement-item reveal-on-scroll" data-delay="700">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose your dreams."</p>
+          </div>
+
+          <div class="choose-statement-item reveal-on-scroll" data-delay="800">
+            <span class="choose-bullet">✦</span>
+            <p class="choose-text">"I choose the life we are building together."</p>
+          </div>
+        </div>
+
+        <!-- Climax Statement -->
+        <div class="choose-climax-box text-center reveal-on-scroll">
+          <h3 class="choose-climax-heading">
+            "I choose you. Over and over again."
+          </h3>
+          <div class="choose-pulsing-heart" aria-hidden="true">
+            <div class="heart-pulse-core">❤️</div>
+            <div class="heart-pulse-wave"></div>
+            <div class="heart-pulse-wave wave-delayed"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 10: OUR FUTURE                     -->
+    <!-- ========================================== -->
+    <section class="section section-future" id="future">
+      <div class="container">
+        <div class="section-header text-center reveal-on-scroll">
+          <span class="section-tag">Tomorrow &amp; Always</span>
+          <h2 class="section-title">The Chapters We Haven't Written Yet...</h2>
+          <p class="section-subtitle">The best parts of our story may still be ahead of us.</p>
+          <div class="section-divider">
+            <span class="divider-line"></span>
+            <span class="divider-heart">❦</span>
+            <span class="divider-line"></span>
+          </div>
+        </div>
+
+        <div class="future-cards-grid">
+          <!-- 1. Marriage -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">💍</div>
+            <h3 class="future-title">Marriage</h3>
+            <p class="future-desc">Taking each other's hands and making a lifelong vow in front of everyone we love, ready for forever.</p>
+          </div>
+
+          <!-- 2. Traveling Together -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">✈️</div>
+            <h3 class="future-title">Traveling Together</h3>
+            <p class="future-desc">Exploring cobblestone streets, watching sunsets over foreign shores, and getting lost in adventures together.</p>
+          </div>
+
+          <!-- 3. Our Future Home -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">🏡</div>
+            <h3 class="future-title">Our Future Home</h3>
+            <p class="future-desc">Creating a peaceful sanctuary filled with soft morning light, laughter, cozy blankets, and warm coffee.</p>
+          </div>
+
+          <!-- 4. Places We'll Explore -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">🌍</div>
+            <h3 class="future-title">Places We'll Explore</h3>
+            <p class="future-desc">Checking off destinations from our bucket list, from quiet misty mountain cabins to tropical beaches.</p>
+          </div>
+
+          <!-- 5. Memories We'll Create -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">📸</div>
+            <h3 class="future-title">Memories We'll Create</h3>
+            <p class="future-desc">Spontaneous road trips, midnight talks, cooking dinners that turn into dance parties in the kitchen.</p>
+          </div>
+
+          <!-- 6. Future Anniversaries -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">🎉</div>
+            <h3 class="future-title">Future Anniversaries</h3>
+            <p class="future-desc">Looking back years and decades from now, smiling at how far we have come while still loving you more each day.</p>
+          </div>
+
+          <!-- 7. Growing Together -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">❤️</div>
+            <h3 class="future-title">Growing Together</h3>
+            <p class="future-desc">Encouraging each other to reach every dream, holding space for each other, and never stopping dating.</p>
+          </div>
+
+          <!-- 8. Our Future Family -->
+          <div class="future-card reveal-on-scroll">
+            <div class="future-icon-wrap">👨‍👩‍👧‍👦</div>
+            <h3 class="future-title">Our Future Family</h3>
+            <p class="future-desc">Building a home brimming with patient love, joyful giggles, safety, warmth, and boundless memories.</p>
+          </div>
+        </div>
+
+        <!-- Future Closing Banner -->
+        <div class="future-ending-banner text-center reveal-on-scroll">
+          <p class="future-prelude">"This chapter hasn't happened yet..."</p>
+          <p class="future-punchline">"...but I can't wait to write it with you." ❤️</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SECTION 12: FINAL ANNIVERSARY MESSAGE      -->
+    <!-- ========================================== -->
+    <section class="section section-final" id="final">
+      <div class="final-glow-orbit" aria-hidden="true"></div>
+
+      <div class="container text-center">
+        <div class="final-content-box reveal-on-scroll">
+          <span class="final-crest">∞</span>
+          <h2 class="final-main-title">To Be Continued...</h2>
+
+          <div class="final-story-lines">
+            <p class="final-p">"This website has an ending."</p>
+            <p class="final-p final-punch">"Our story doesn't."</p>
+          </div>
+
+          <div class="final-dedication">
+            <p class="final-celebrate">Happy Birthday, <span class="highlight-name">Ayomi</span>.</p>
+            <p class="final-celebrate">Happy Anniversary to us.</p>
+          </div>
+
+          <div class="final-grand-love">
+            <h1 class="grand-love-text">I love you. ❤️</h1>
+          </div>
+
+          <div class="final-couple-signature">
+            <span class="final-names">Mide × Dennis</span>
+            <span class="final-forever">"Forever isn't long enough."</span>
+          </div>
+
+          <div class="final-action-restart">
+            <button class="btn btn-luxury-peach" id="restart-story-btn">
+              <span>START OUR STORY AGAIN ↻</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container text-center">
+      <p class="footer-copy">Crafted with endless devotion by Dennis for Ayomi • Birthday &amp; Anniversary Celebration</p>
+      <p class="footer-infinity">❤️ Together Today, Tomorrow &amp; For Always ❤️</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
